@@ -1,0 +1,39 @@
+name: 'SoroShield'
+description: 'Soroban Contract Upgrade & Breaking-Change Linter for Stellar'
+inputs:
+  old:
+    description: 'Path to old .wasm file (required if contract is not set)'
+    required: false
+  contract:
+    description: 'Live Soroban Contract ID (C...) to compare against'
+    required: false
+  new:
+    description: 'Path to new .wasm build'
+    required: true
+  network:
+    description: 'Stellar network (testnet | mainnet)'
+    required: false
+    default: 'testnet'
+  strict:
+    description: 'Fail on warnings as well as breaking changes'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Run SoroShield
+      shell: bash
+      run: |
+        ARGS="--new ${{ inputs.new }} --markdown"
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS="$ARGS --strict"
+        fi
+        if [ -n "${{ inputs.contract }}" ]; then
+          npx soroshield verify --contract ${{ inputs.contract }} --network ${{ inputs.network }} $ARGS
+        else
+          npx soroshield diff --old ${{ inputs.old }} $ARGS
+        fi

@@ -28,7 +28,7 @@ runs:
     - name: Install and build SoroShield
       shell: bash
       working-directory: ${{ github.action_path }}
-      run: npm ci && npm run build
+      run: npm install && npm run build
     - name: Run SoroShield
       shell: bash
       run: |

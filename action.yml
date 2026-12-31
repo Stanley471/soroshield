@@ -25,6 +25,10 @@ runs:
       uses: actions/setup-node@v4
       with:
         node-version: '20'
+    - name: Install and build SoroShield
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci && npm run build
     - name: Run SoroShield
       shell: bash
       run: |
@@ -33,7 +37,7 @@ runs:
           ARGS="$ARGS --strict"
         fi
         if [ -n "${{ inputs.contract }}" ]; then
-          npx soroshield verify --contract ${{ inputs.contract }} --network ${{ inputs.network }} $ARGS
+          node "${{ github.action_path }}/dist/index.js" verify --contract "${{ inputs.contract }}" --network "${{ inputs.network }}" $ARGS
         else
-          npx soroshield diff --old ${{ inputs.old }} $ARGS
+          node "${{ github.action_path }}/dist/index.js" diff --old "${{ inputs.old }}" $ARGS
         fi

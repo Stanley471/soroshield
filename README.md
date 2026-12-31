@@ -26,13 +26,13 @@ Soroban smart contracts support in-place upgrades via `env.deployer().update_cur
 
 ```mermaid
 flowchart LR
-    A["Local .wasm"] --> C["contractspecv0 Parser"]
-    B["On-Chain Contract ID (RPC)"] --> C
-    C --> D["Normalized ContractSpecMap"]
-    D --> E["Diff Engine (Functions, Structs, Enums, Errors)"]
-    E --> F["Terminal Report"]
-    E --> G["JSON (--json)"]
-    E --> H["Markdown PR Comment (--markdown)"]
+    A[Local .wasm] --> C[contractspecv0 Parser]
+    B[On-Chain Contract ID] --> C
+    C --> D[Normalized ContractSpecMap]
+    D --> E[Diff Engine]
+    E --> F[Terminal Report]
+    E --> G[JSON Output]
+    E --> H[Markdown PR Comment]
 ```
 
 ---

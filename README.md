@@ -10,6 +10,26 @@ SoroShield extracts the embedded `contractspecv0` binary metadata from Soroban s
 npm install -g soroshield
 ```
 
+Or run directly without installing:
+
+```bash
+npx soroshield diff --old ./v1.wasm --new ./v2.wasm
+```
+
+## GitHub Action
+
+Add SoroShield to your CI workflow to catch breaking contract upgrades on every pull request:
+
+```yaml
+- name: Check Soroban Contract Compatibility
+  uses: Stanley471/soroshield@v1
+  with:
+    contract: ${{ vars.SOROBAN_CONTRACT_ID }}
+    new: ./target/wasm32-unknown-unknown/release/my_contract.wasm
+    network: testnet
+    strict: 'true'
+```
+
 ## Usage
 
 ### Compare two local `.wasm` builds

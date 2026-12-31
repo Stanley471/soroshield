@@ -6,22 +6,33 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "soroshield": "./dist/cli/program.js"
+    "soroshield": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Stanley471/soroshield.git"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli/program.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
   },
   "keywords": [
     "stellar",
     "soroban",
-    "wasm",
-    "smart-contracts",
-    "linter",
     "cli",
+    "wasm",
+    "abi",
+    "linter",
+    "smart-contracts",
     "ci-cd"
   ],
   "license": "MIT",
